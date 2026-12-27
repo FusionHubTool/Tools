@@ -1,223 +1,60 @@
-
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark" data-base="">
 <head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-   <!-- Google tag (gtag.js) -->
-   <script async src="https://www.googletagmanager.com/gtag/js?id=G-78MDV74DXC"></script>
-   <script>
-     window.dataLayer = window.dataLayer || [];
-     function gtag(){dataLayer.push(arguments);}
-     gtag('js', new Date());
-   
-     gtag('config', 'G-78MDV74DXC');
-   </script>
-       <meta charset=""UTF-8>
-       <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-
-       <title>FusionHub</title>
-       <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-       <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
-       <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
-       <link rel="manifest" href="favicon/site.webmanifest">
-           
-           <link rel="stylesheet" href="Styles/style.css">
-         <!-- Load an icon library to show a hamburger menu (bars) on small screens -->
-       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-       
-               <link rel="preconnect" href="https://fonts.googleapis.com">
-               <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-               <link
-                   href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500&display=swap"
-                   rel="stylesheet"
-               >
-       <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-       <meta property="og:type" content="website"/>
-
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>All tools · FusionHub</title>
+<meta name="description" content="Browse every FusionHub tool: IP and network, cybersecurity and developer utilities.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://fusionhubtool.github.io/Tools/Tool.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FusionHub">
+<meta property="og:title" content="All tools · FusionHub">
+<meta property="og:description" content="Browse every FusionHub tool: IP and network, cybersecurity and developer utilities.">
+<meta property="og:url" content="https://fusionhubtool.github.io/Tools/Tool.html">
+<meta property="og:image" content="https://fusionhubtool.github.io/Tools/favicon/android-chrome-512x512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+<link rel="manifest" href="favicon/site.webmanifest">
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/layout.css">
+<script src="js/config.js" defer></script>
+<script src="js/tools-index.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/lib.js" defer></script>
 </head>
 <body>
-  
-  <!--Header-->
-<header> <span style="font-size:30px;cursor:pointer;color:#fff" onclick="openNav()">&#9776;</span></header>
-<div id="mySidenav" class="sidenav">
-  <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-  <a href="https://fusionhubtool.github.io/Tools/index.html">Home</a>
-  <a href="https://fusionhubtool.github.io/Tools/about.html">About</a>
-  <a href="https://fusionhubtool.github.io/Tools/Privacy.html">Privacy Policy</a>
-  <a href="https://fusionhubtool.github.io/Tools/contact.html">Contact</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="container nav" aria-label="Main">
+<a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 8v8M8 10v4M16 10v4"/></svg><span>FusionHub</span></a>
+<div class="nav__menu" id="menu"><ul class="nav__links">
+<li><a href="index.html">Home</a></li><li><a href="Tool.html#network">IP &amp; Network</a></li><li><a href="Tool.html#security">Cybersecurity</a></li><li><a href="Tool.html#dev">Developer Tools</a></li>
+</ul></div>
+<button type="button" class="btn btn--ghost btn--icon" data-search-open aria-label="Search tools"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+<button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Switch theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></button>
+<button type="button" class="btn btn--ghost btn--icon menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</nav></header>
+<dialog id="search-dialog" aria-label="Search tools">
+<label for="dialog-search">Search tools</label><input class="input" id="dialog-search" type="search" autocomplete="off">
+<p class="hint" id="dialog-status" role="status"></p><ul class="search-results" id="dialog-results"></ul>
+<button type="button" class="btn btn--ghost btn--sm" data-search-close>Close</button></dialog>
+<main id="main">
+<div class="container page"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">All tools</li></ol></nav><h1>All tools</h1><p class="lead">Use these tools lawfully and only on systems and data you are allowed to inspect.</p><section class="section cat-network" id="network" aria-labelledby="network-h"><div class="section__head"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><h2 id="network-h">IP & Network Tools</h2><p>Find your public address and learn about networks. <a href="Tool.html#network">View category<span class="sr-only">: IP & Network Tools</span></a></p></div></div><div class="grid"><article class="card cat-network"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/IP.html">My IP Address</a></h3><p>See the public IP address websites see.</p><div class="card__meta"><span>IP & Network Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-network"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/IPlo.html">IP Location Lookup</a></h3><p>Approximate country, region and city for an IP.</p><div class="card__meta"><span>IP & Network Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-network"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/np.html">Network Provider</a></h3><p>Find the ISP or organisation behind an IP.</p><div class="card__meta"><span>IP & Network Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article></div></section><section class="section cat-security" id="security" aria-labelledby="security-h"><div class="section__head"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h2 id="security-h">Cybersecurity Tools</h2><p>Check what your browser and a website reveal. <a href="Tool.html#security">View category<span class="sr-only">: Cybersecurity Tools</span></a></p></div></div><div class="grid"><article class="card cat-security"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/net.html">Network Safety Checker</a></h3><p>See which addresses your browser reveals.</p><div class="card__meta"><span>Cybersecurity Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-security"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/head.html">HTTP Header Checker</a></h3><p>Read a web server’s response headers.</p><div class="card__meta"><span>Cybersecurity Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-security"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/securityheader.html">Security Header Checker</a></h3><p>Check six common browser security headers.</p><div class="card__meta"><span>Cybersecurity Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article></div></section><section class="section cat-dev" id="dev" aria-labelledby="dev-h"><div class="section__head"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span><div><h2 id="dev-h">Developer Tools</h2><p>Format, encode and inspect data without leaving your browser. <a href="Tool.html#dev">View category<span class="sr-only">: Developer Tools</span></a></p></div></div><div class="grid"><article class="card cat-dev"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5l-2 2 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5l2 2-2 2v5a2 2 0 0 1-2 2h-1"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/json.html">JSON Formatter</a></h3><p>Format, minify and validate JSON.</p><div class="card__meta"><span>Developer Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-dev"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/base64.html">Base64 Encoder / Decoder</a></h3><p>Convert text to and from Base64.</p><div class="card__meta"><span>Developer Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-dev"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/url.html">URL Encoder / Decoder</a></h3><p>Percent-encode or decode URL text.</p><div class="card__meta"><span>Developer Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-dev"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/uuid.html">UUID Generator</a></h3><p>Create random version 4 UUIDs.</p><div class="card__meta"><span>Developer Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-dev"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/hash.html">Hash Generator</a></h3><p>SHA-1, SHA-256, SHA-384 and SHA-512 of text.</p><div class="card__meta"><span>Developer Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-dev"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/jwt.html">JWT Decoder</a></h3><p>Read a token’s header and claims.</p><div class="card__meta"><span>Developer Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-dev"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/regex.html">Regex Tester</a></h3><p>Try JavaScript regular expressions.</p><div class="card__meta"><span>Developer Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-dev"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3 class="h-card"><a class="stretch" href="tool/timestamp.html">Timestamp Converter</a></h3><p>Convert Unix time and dates.</p><div class="card__meta"><span>Developer Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article></div></section></div>
+</main>
+<footer class="site-footer"><div class="container">
+<div class="footer-grid">
+<div><h2>FusionHub</h2><p class="muted">Free internet, security and developer tools. No account needed.</p></div>
+<div><h2>Tools</h2><ul><li><a href="Tool.html#network">IP &amp; Network</a></li><li><a href="Tool.html#security">Cybersecurity</a></li><li><a href="Tool.html#dev">Developer</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="https://sites.google.com/view/fusionhubtool/home" rel="noopener">Blog</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="Privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li><li><button type="button" class="btn btn--ghost btn--sm" data-consent-open hidden>Analytics choice</button></li></ul></div>
+<div><h2>Follow</h2><ul><li><a href="https://github.com/fusionhubtool" rel="noopener">GitHub</a></li><li><a href="https://x.com/fusionhub_ind" rel="noopener">X (Twitter)</a></li><li><a href="https://instagram.com/fusionhubtools" rel="noopener">Instagram</a></li></ul></div>
 </div>
-
-
-
-<script>
-function openNav(){
-  document.getElementById("mySidenav").style.width = "250px"
-  document.getElementById("main").style.marginLeft = "0px"
-  document.body.style.backgroundColor = "#131313"
-}
-
-function closeNav(){
-  document.getElementById("mySidenav").style.width = "0"
-  document.getElementById("main").style.marginLeft= "0"
-  document.body.style.backgroundColor = "#000"
-}
-</script>
-
-<!--Alerts-->
-
-  <div class="alert">
-<span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
-<strong>Warning!</strong><br> This website provides tools for ethical use only. Please do not use these tools for unethical purposes, such as hacking, spying, harassing, spreading misinformation, or violating the privacy of others. If you are caught using these tools for unethical purposes, your account may be banned and you may be reported to the authorities
-</div>
-<br>
- <div class="alert">
-<span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
-<strong>Special Attention!</strong><br> Hello Everyone, Our Privacy Policy Is changed now. So please Preview it here: <a href="https://fusionhubtool.github.io/Tools/Privacy.html">Privacy Policy</a>
-</div>
-
-<script>function showAlert() {
-document.querySelector(".alert").style.display = "block";
-}
-</script>
-
-<!--Newsletter-->
-
-<div class="visme_d" data-title="Subscribe Form" data-url="n08wgnj4-subscribe-form?fullPage=true" data-domain="forms" data-full-page="true" data-min-height="100vh" data-form-id="28585"></div><script src="https://static-bundles.visme.co/forms/vismeforms-embed.js"></script>
-
-<!--Content-->
-
- <h1 class="gradientheading">Select Your Tools</h1><br>
- <div class="main">
-<article><h2>Get Your I.P Address</h2><br>
-  <a href="https://fusionhubtool.github.io/Tools/tool/IP"><img src="https://fusionhubtool.github.io/Tools/Images/ip.png" alt="I.P Gather"></a><br>
- <h3> <a href="https://fusionhubtool.github.io/Tools/tool/IP">Get Your IP Address</a></h3>
- <p> This Tool Provide I.P Address Of Yours. We are not responsible for any misuse and accuracy error.</p>
-</article><br>
-
-<article class="background-gradient"><div class="popular">⭐</div><h2>Location Of I.P</h2><br>
-  <a href="https://fusionhubtool.github.io/Tools/tool/IPlo"><img src="https://fusionhubtool.github.io/Tools/Images/iplo.png" alt="location of I.P"></a><br>
-  <h3><a href="https://fusionhubtool.github.io/Tools/tool/IPlo">Get location With IP address</a></h3>
-<p>This Tool Will Provide The Location Of Any I.P. This only require I.P. Provide City, State and Country.</p></article><br>
-  
-<article><h2>Network Provider</h2><br>
-  <a href="https://fusionhubtool.github.io/Tools/tool/np"><img src="https://fusionhubtool.github.io/Tools/Images/np.png" alt="Network Provider"></a>
- <h3> <a href="https://fusionhubtool.github.io/Tools/tool/np">Network Provider of IP</a></h3>
-<p>Get The Network Provider (Jio/Airtel/Broadband etc)Of An I.P with Location Also.</p></article><br>
-
-<article class="background-gradient"><div class="popular">⭐</div><h2>Is Your Network Safe?</h2><br>
- <a href="https://fusionhubtool.github.io/Tools/tool/net"><img src="https://fusionhubtool.github.io/Tools/Images/net.jpg" alt="Leaks"></a>
- <h3><a href="https://fusionhubtool.github.io/Tools/tool/net">Check You Are Safe!</a></h3>
-	<p>This Tool Is Checks The I.P, D.N.S leaks etc. This Checks The Strength Of Your V.P.N Provider. <b>We are Not Responsible For Any Harm.</b></p>
-  </article><br>
-
-<article><h2>HTTP Header Checker.</h2><br>
- <a href="https://fusionhubtool.github.io/Tools/tool/head"><img src="https://fusionhubtool.github.io/Tools/Images/head.jpg" alt="Leaks"></a>
- <h3><a href="https://fusionhubtool.github.io/Tools/tool/head">Check HTTP Header Of Any Website.</a></h3></article><br>
- 
- <article><h2>Security Header Checker</h2>
-  <a href="https://fusionhubtool.github.io/Tools/tool/securityheader"><img src="https://fusionhubtool.github.io/Tools/Images/security.jpg" alt="I.P Gather"></a>
- <h3> <a href="https://fusionhubtool.github.io/Tools/tool/securityheader">Security Header</a></h3>
- <p> This Tool Provide Security Header Of Any Url.</p>
-</article><br>
-</div>
-<div id="feedback">
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLScdlri0SO1yDa0R-x8VRi0rmgI1Y1nAxaucRtaj_Dt0McDmpQ/viewform?embedded=true" width="100%" height="645" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
-<br><br>
-    
-  <!--Writesonic-->  
-    
-<script>
-(function (w, d, s, o, f, js, fjs) {
-  w["botsonic_widget"] = o;
-  w[o] =
-    w[o] ||
-    function () {
-      (w[o].q = w[o].q || []).push(arguments);
-    };
-  (js = d.createElement(s)), (fjs = d.getElementsByTagName(s)[0]);
-  js.id = o;
-  js.src = f;
-  js.async = 1;
-  fjs.parentNode.insertBefore(js, fjs);
-})(window, document, "script", "Botsonic", "https://widget.writesonic.com/CDN/botsonic.min.js");
-Botsonic("init", {
-  serviceBaseUrl: "https://api.botsonic.ai",
-  token: "fc9dd96e-c880-4cdf-b516-fa252f9c4f12",
-});
-</script>
-    
-  <!--Footer-->
- <footer>
-   <div class="footer-line"></div>
-   <div class="footer-wrapper">
- <div class="footer-columns">
-  
-   <section>
-      <h3>Product</h3>
-  <ul>
- <li>
-  <a href="https://fusionhubtool.github.io/Tools/" title="Pricing">Pricing</a></li>
- <li>
-  <a href="https://fusionhubtool.github.io/Tools/" title="Documentation">Documentation</a></li>
- <li>
-  <a href="https://fusionhubtool.github.io/Tools/error.html" title="Status">Status</a></li>
-        </ul>
-          </section>
-  <section>
-     <h3>Resources</h3>
- <ul>
-  <li>
-   <a href="https://fusionhubtool.github.io/Tools/contact.html" title="Support">Support</a> </li>
-  <li>
-   <a href="https://fusionhubtool.github.io/Tools/contact" title="Help Centre">Help Centre</a></li>
-     </ul>
-        </section>
- <section>
-    <h3>Company</h3>
-      <ul>
-         <li>
-           <a href="https://fusionhubtool.github.io/Tools/about.html" title="About Us">About Us</a></li>
-         <li>
-           <a href="https://sites.google.com/view/fusionhubtool/home" title="Blog">Blog</a></li>
-         <li>
-           <a href="https://fusionhubtool.github.io/Tools/contact.html" title="Contact">Contact</a></li>
-           </ul>
-              </section>
- <section>
-   <h3>Legal</h3>
-     <ul>
-       <li>
-         <a href="https://fusionhubtool.github.io/Tools/README.md" title="Terms and services">Terms</a></li>
-       <li>
-         <a href="https://fusionhubtool.github.io/Tools/Privacy.html" title="Privacy Policy">Privacy</a></li>
-       <li>
-         <a href="https://fusionhubtool.github.io/Tools/error.html" title="Licenses">Licenses</a></li>
-       <li>
-         <a href="https://fusionhubtool.github.io/Tools/error.html" title="Cookies">Contact</a></li>
-       </ul>
-          </section>
-              </div>
-<div class="footer-bottom">
-  <div class='social-links'>
-    <ul>
-      
-     <a href="instagram.com/fusionhubtools" title="Instagram"><img src="https://fusionhubtool.github.io/Tools/assets/instagram.svg" alt='Instagram'></a>
-      
-     <a href="https://x.com/fusionhub_ind" title="Twitter"><img src="https://fusionhubtool.github.io/Tools/assets/twitter.svg" alt='Twitter'></a>
-      
-     <a href="" title="Youtube"><img src="https://fusionhubtool.github.io/Tools/assets/youtube.svg" alt='YouTube'></a>
-     
-     <a href="https://github.com/fusionhubtool" title="GitHub"><img src="https://fusionhubtool.github.io/Tools/assets/github.svg" alt='GitHub'></a>
-        </ul>
-          </div>
-
-<small>© Atheros Intelligence Ltd. <span id="year"></span>, All rights reserved</small>
-              </div>
-          </div>
-      </footer>
-      <script>
-          document.getElementById("year").innerHTML = new Date().getFullYear();
-      </script>
-   </div>
+<p class="footer-bottom">© Atheros Intelligence Ltd. 2026. All rights reserved.</p>
+</div></footer>
 </body>
 </html>

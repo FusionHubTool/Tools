@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>UUID Generator · FusionHub</title>
+<meta name="description" content="Create random version 4 UUIDs. Free on FusionHub, no account needed.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://fusionhubtool.github.io/Tools/tool/uuid.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FusionHub">
+<meta property="og:title" content="UUID Generator · FusionHub">
+<meta property="og:description" content="Create random version 4 UUIDs. Free on FusionHub, no account needed.">
+<meta property="og:url" content="https://fusionhubtool.github.io/Tools/tool/uuid.html">
+<meta property="og:image" content="https://fusionhubtool.github.io/Tools/favicon/android-chrome-512x512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+<link rel="manifest" href="../favicon/site.webmanifest">
+<script src="../js/theme.js"></script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/layout.css">
+<script src="../js/config.js" defer></script>
+<script src="../js/tools-index.js" defer></script>
+<script src="../js/app.js" defer></script>
+<script src="../js/lib.js" defer></script>
+<script src="../js/tools/common.js" defer></script>
+<script src="../js/tools/dev.js" defer></script>
+</head>
+<body data-tool="uuid">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="container nav" aria-label="Main">
+<a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 8v8M8 10v4M16 10v4"/></svg><span>FusionHub</span></a>
+<div class="nav__menu" id="menu"><ul class="nav__links">
+<li><a href="../index.html">Home</a></li><li><a href="../Tool.html#network">IP &amp; Network</a></li><li><a href="../Tool.html#security">Cybersecurity</a></li><li><a href="../Tool.html#dev" aria-current="page">Developer Tools</a></li>
+</ul></div>
+<button type="button" class="btn btn--ghost btn--icon" data-search-open aria-label="Search tools"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+<button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Switch theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></button>
+<button type="button" class="btn btn--ghost btn--icon menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</nav></header>
+<dialog id="search-dialog" aria-label="Search tools">
+<label for="dialog-search">Search tools</label><input class="input" id="dialog-search" type="search" autocomplete="off">
+<p class="hint" id="dialog-status" role="status"></p><ul class="search-results" id="dialog-results"></ul>
+<button type="button" class="btn btn--ghost btn--sm" data-search-close>Close</button></dialog>
+<main id="main">
+<div class="container page page--narrow cat-dev"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../Tool.html#dev">Developer Tools</a></li><li aria-current="page">UUID Generator</li></ol></nav>
+<h1>UUID Generator</h1><p class="lead">Create random version 4 UUIDs.</p><p class="note">Runs entirely in your browser. Your input is not uploaded.</p>
+<section class="panel tool" aria-label="UUID Generator"><div class="field"><label for="count">How many (1–100)</label><input class="input" id="count" type="number" min="1" max="100" value="5"></div><div class="btn-row"><button type="button" class="btn" data-action="generate">Generate</button></div>
+<noscript><p class="status" data-kind="error">This tool needs JavaScript.</p></noscript>
+<div class="status" id="status" role="status" data-kind=""></div><div class="result" id="result" hidden></div></section>
+<section class="prose" aria-labelledby="about-h"><h2 id="about-h">Understanding the results</h2><p>Generated with the browser’s cryptographic random source.</p></section>
+<section class="section" aria-labelledby="rel-h"><h2 id="rel-h">Related tools</h2><div class="grid"><article class="card cat-dev"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg></span><h3 class="h-card"><a class="stretch" href="../tool/hash.html">Hash Generator</a></h3><p>SHA-1, SHA-256, SHA-384 and SHA-512 of text.</p><div class="card__meta"><span>Developer Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-dev"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3 class="h-card"><a class="stretch" href="../tool/timestamp.html">Timestamp Converter</a></h3><p>Convert Unix time and dates.</p><div class="card__meta"><span>Developer Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-dev"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5l-2 2 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5l2 2-2 2v5a2 2 0 0 1-2 2h-1"/></svg></span><h3 class="h-card"><a class="stretch" href="../tool/json.html">JSON Formatter</a></h3><p>Format, minify and validate JSON.</p><div class="card__meta"><span>Developer Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article></div></section></div>
+</main>
+<footer class="site-footer"><div class="container">
+<div class="footer-grid">
+<div><h2>FusionHub</h2><p class="muted">Free internet, security and developer tools. No account needed.</p></div>
+<div><h2>Tools</h2><ul><li><a href="../Tool.html#network">IP &amp; Network</a></li><li><a href="../Tool.html#security">Cybersecurity</a></li><li><a href="../Tool.html#dev">Developer</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="https://sites.google.com/view/fusionhubtool/home" rel="noopener">Blog</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="../Privacy.html">Privacy Policy</a></li><li><a href="../terms.html">Terms</a></li><li><button type="button" class="btn btn--ghost btn--sm" data-consent-open hidden>Analytics choice</button></li></ul></div>
+<div><h2>Follow</h2><ul><li><a href="https://github.com/fusionhubtool" rel="noopener">GitHub</a></li><li><a href="https://x.com/fusionhub_ind" rel="noopener">X (Twitter)</a></li><li><a href="https://instagram.com/fusionhubtools" rel="noopener">Instagram</a></li></ul></div>
+</div>
+<p class="footer-bottom">© Atheros Intelligence Ltd. 2026. All rights reserved.</p>
+</div></footer>
+</body>
+</html>

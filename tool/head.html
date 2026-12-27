@@ -1,177 +1,74 @@
-<!DOCTYPE html>
-<html lang="en-US">
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark" data-base="../">
 <head>
-      <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-78MDV74DXC"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-78MDV74DXC');
-</script>
-
-
-    <meta charset=""UTF-8>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HTTP Header Checker</title>
-  
-      <link rel="stylesheet" href="https://fusionhubtool.github.io/Tools/Styles/style.css">
-  <!-- Load an icon library to show a hamburger menu (bars) on small screens -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
-
-<script> 
-async function checkHeaders() { const url = document.getElementById('url').value; try { const response = await fetch(url, { method: 'HEAD' }); const headers = response.headers; let output = `<table border="1"><tr><th>Header</th><th>Value</th></tr>`; for (let pair of headers.entries()) { output += `<tr><td>${pair[0]}</td><td>${pair[1]}</td></tr>`; } output += '</table>'; document.getElementById('output').innerHTML = output; } catch (error) { document.getElementById('output').innerHTML = `Error: ${error.message}`; } } </script>   
-
-      <style>
-            article{
-                  width: 100%;
-            }
-            article:hover{
-                  width:100%;
-            }
-      </style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>HTTP Header Checker · FusionHub</title>
+<meta name="description" content="Read a web server’s response headers. Free on FusionHub, no account needed.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://fusionhubtool.github.io/Tools/tool/head.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FusionHub">
+<meta property="og:title" content="HTTP Header Checker · FusionHub">
+<meta property="og:description" content="Read a web server’s response headers. Free on FusionHub, no account needed.">
+<meta property="og:url" content="https://fusionhubtool.github.io/Tools/tool/head.html">
+<meta property="og:image" content="https://fusionhubtool.github.io/Tools/favicon/android-chrome-512x512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png">
+<link rel="manifest" href="../favicon/site.webmanifest">
+<script src="../js/theme.js"></script>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/layout.css">
+<script src="../js/config.js" defer></script>
+<script src="../js/tools-index.js" defer></script>
+<script src="../js/app.js" defer></script>
+<script src="../js/lib.js" defer></script>
+<script src="../js/tools/common.js" defer></script>
+<script src="../js/tools/headers.js" defer></script>
 </head>
-<body>
-   <!--Header-->
-   <header> <span style="font-size:30px;cursor:pointer;color:#fff" onclick="openNav()">&#9776;</span></header>
-   <div id="mySidenav" class="sidenav">
-     <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-     <a href="https://fusionhubtool.github.io/Tools/index.html">Home</a>
-     <a href="https://fusionhubtool.github.io/Tools/about.html">About</a>
-     <a href="https://fusionhubtool.github.io/Tools/Privacy.html">Privacy Policy</a>
-     <a href="https://fusionhubtool.github.io/Tools/contact.html">Contact</a>
-   </div>
-   
-   <!--Header Script-->
-   
-   <script>
-   function openNav(){
-     document.getElementById("mySidenav").style.width = "250px"
-     document.getElementById("main").style.marginLeft = "250px"
-     document.body.style.backgroundColor = "#131313"
-   }
-   
-   function closeNav(){
-     document.getElementById("mySidenav").style.width = "0"
-     document.getElementById("main").style.marginLeft= "0"
-     document.body.style.backgroundColor = "#000"
-   }
-   </script>
-  <h1 class="gradientheading">HTTP Header Checker</h1>
-<article><label for="url">Enter the URL to check:</label>
-<input type="text" id="url" name="url"> 
-<br>
-<button onclick="checkHeaders()" class="button2">Check Headers</button><br> 
-<div id="output"></div>
-</article><br>
-
-  <article>
-  <h1>About</h1>The HTTP Header Checker is a simple yet powerful tool that allows you to quickly retrieve the HTTP headers of any URL. This tool is part of the FusionHubTool collection, a comprehensive set of network testing and troubleshooting tools.<br><br>
-
-HTTP headers are a crucial part of the HTTP protocol, providing additional information about the request or the response. They can contain a wide variety of information, from the server's software version to the type of data being returned by the server.<br><br>
-
-With the HTTP Header Checker, you can gain valuable insights into how a website is configured and what security measures are in place. For example, the 'Server' header can reveal the type and version of the server software, which can be useful for identifying potential vulnerabilities. The 'Content-Type' header can tell you what type of data the server is returning, and the 'Content-Length' header can give you an idea of the size of the response.<br><br>
-
-To use the tool, simply enter the URL of the website you're interested in and click 'Check Headers'. The tool will then send a HEAD request to the URL and display the headers in a user-friendly format.<br><br>
-
-Remember, while this tool can provide valuable information, it should be used responsibly and ethically. It's not meant for malicious purposes, but rather for understanding and improving the security of your own network.</article><br>
-  
-  
-  
-  <script>
-    (function(w, d, s, o, f, js, fjs) {
-      w["botsonic_widget"] = o;
-      w[o] =
-        w[o] ||
-        function() {
-          (w[o].q = w[o].q || []).push(arguments);
-        };
-      (js = d.createElement(s)), (fjs = d.getElementsByTagName(s)[0]);
-      js.id = o;
-      js.src = f;
-      js.async = 1;
-      fjs.parentNode.insertBefore(js, fjs);
-    })(window, document, "script", "Botsonic", "https://widget.writesonic.com/CDN/botsonic.min.js");
-    Botsonic("init", {
-      serviceBaseUrl: "https://api.botsonic.ai",
-      token: "fc9dd96e-c880-4cdf-b516-fa252f9c4f12",
-    });
-  </script>
-
-   <footer>
-     <div class="footer-line"></div>
-     <div class="footer-wrapper">
-   <div class="footer-columns">
-    
-     <section>
-        <h3>Product</h3>
-    <ul>
-   <li>
-    <a href="https://fusionhubtool.github.io/Tools/README" title="Pricing">Pricing</a></li>
-   <li>
-    <a href="https://fusionhubtool.github.io/Tools/" title="Documentation">Documentation</a></li>
-   <li>
-    <a href="https://fusionhubtool.github.io/Tools/error.html" title="Status">Status</a></li>
-          </ul>
-            </section>
-    <section>
-       <h3>Resources</h3>
-   <ul>
-    <li>
-     <a href="https://fusionhubtool.github.io/Tools/contact.html" title="Support">Support</a> </li>
-    <li>
-     <a href="https://fusionhubtool.github.io/Tools/contact" title="Help Centre">Help Centre</a></li>
-       </ul>
-          </section>
-   <section>
-      <h3>Company</h3>
-        <ul>
-           <li>
-             <a href="https://fusionhubtool.github.io/Tools/about.html" title="About Us">About Us</a></li>
-           <li>
-             <a href="https://sites.google.com/view/fusionhubtool/home" title="Blog">Blog</a></li>
-           <li>
-             <a href="https://fusionhubtool.github.io/Tools/contact.html" title="Contact">Contact</a></li>
-             </ul>
-                </section>
-   <section>
-     <h3>Legal</h3>
-       <ul>
-         <li>
-           <a href="https://fusionhubtool.github.io/Tools/README.md" title="Terms and services">Terms</a></li>
-         <li>
-           <a href="https://fusionhubtool.github.io/Tools/Privacy.html" title="Privacy Policy">Privacy</a></li>
-         <li>
-           <a href="https://fusionhubtool.github.io/Tools/error.html" title="Licenses">Licenses</a></li>
-         <li>
-           <a href="https://fusionhubtool.github.io/Tools/error.html" title="Cookies">Contact</a></li>
-         </ul>
-            </section>
-                </div>
- <div class="footer-bottom">
-    <div class='social-links'>
-      <ul>
-       <a href="instagram.com/fusionhubtools" title="Instagram"><img src="assets/instagram.svg" alt='Instagram'></a>
-       <a href="https://fusionhubtool.github.io/Tools/error.html" title="Linkedin"><img src="assets/linkedin.svg" alt='Linkedin'></a>
-        
-       <a href="x.com/fusionhub_ind" title="Twitter"><img src="assets/twitter.svg" alt='Twitter'></a>
-      
-       <a href="" title="Youtube"><img src="assets/youtube.svg" alt='YouTube'></a>
-      
-       <a href="https://github.com/fusionhubtool" title="GitHub"><img src="assets/github.svg" alt='GitHub'></a>
-          </ul>
-            </div>
-
-  <small>© Atheros Intelligence Ltd. <span id="year"></span>, All rights reserved</small>
-                </div>
-            </div>
-        </footer>
-        <script>
-            document.getElementById("year").innerHTML = new Date().getFullYear();
-        </script>
-
+<body data-tool="headers">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="container nav" aria-label="Main">
+<a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 8v8M8 10v4M16 10v4"/></svg><span>FusionHub</span></a>
+<div class="nav__menu" id="menu"><ul class="nav__links">
+<li><a href="../index.html">Home</a></li><li><a href="../Tool.html#network">IP &amp; Network</a></li><li><a href="../Tool.html#security" aria-current="page">Cybersecurity</a></li><li><a href="../Tool.html#dev">Developer Tools</a></li>
+</ul></div>
+<button type="button" class="btn btn--ghost btn--icon" data-search-open aria-label="Search tools"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+<button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Switch theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></button>
+<button type="button" class="btn btn--ghost btn--icon menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</nav></header>
+<dialog id="search-dialog" aria-label="Search tools">
+<label for="dialog-search">Search tools</label><input class="input" id="dialog-search" type="search" autocomplete="off">
+<p class="hint" id="dialog-status" role="status"></p><ul class="search-results" id="dialog-results"></ul>
+<button type="button" class="btn btn--ghost btn--sm" data-search-close>Close</button></dialog>
+<main id="main">
+<div class="container page page--narrow cat-security"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../Tool.html#security">Cybersecurity Tools</a></li><li aria-current="page">HTTP Header Checker</li></ol></nav>
+<h1>HTTP Header Checker</h1><p class="lead">Read a web server’s response headers.</p><p class="note">Pasted headers stay in your browser. When live checking is enabled, the URL you enter is sent to the FusionHub inspection service, which requests it. Do not enter private or tokenised links.</p>
+<section class="panel tool" aria-label="HTTP Header Checker"><form id="url-form" novalidate><div class="field"><label for="url">Website address</label>
+<input class="input" id="url" type="text" inputmode="url" placeholder="https://example.com" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="status"></div>
+<button class="btn" type="submit">Check headers</button></form>
+<p class="note" id="no-api" hidden>Live URL checking is not switched on for this site: browsers do not let one website read another’s headers. Paste the headers below instead.</p>
+<details id="paste-box" open><summary>Analyse pasted headers</summary>
+<form id="paste-form"><div class="field"><label for="raw">Response headers</label><textarea class="input" id="raw" placeholder="Run:  curl -sIL https://example.com  and paste the output here" spellcheck="false"></textarea></div>
+<button class="btn" type="submit">Analyse headers</button></form></details>
+<noscript><p class="status" data-kind="error">This tool needs JavaScript.</p></noscript>
+<div class="status" id="status" role="status" data-kind=""></div><div class="result" id="result" hidden></div></section>
+<section class="prose" aria-labelledby="about-h"><h2 id="about-h">Understanding the results</h2><p>Headers describe a response: its type, caching rules, server and security policies. A server can return different headers for other paths, methods or visitors.</p></section>
+<section class="section" aria-labelledby="rel-h"><h2 id="rel-h">Related tools</h2><div class="grid"><article class="card cat-security"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3 class="h-card"><a class="stretch" href="../tool/securityheader.html">Security Header Checker</a></h3><p>Check six common browser security headers.</p><div class="card__meta"><span>Cybersecurity Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-dev"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></span><h3 class="h-card"><a class="stretch" href="../tool/url.html">URL Encoder / Decoder</a></h3><p>Percent-encode or decode URL text.</p><div class="card__meta"><span>Developer Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article><article class="card cat-security"><span class="icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3 class="h-card"><a class="stretch" href="../tool/net.html">Network Safety Checker</a></h3><p>See which addresses your browser reveals.</p><div class="card__meta"><span>Cybersecurity Tools</span><span class="card__go" aria-hidden="true">Open →</span></div></article></div></section></div>
+</main>
+<footer class="site-footer"><div class="container">
+<div class="footer-grid">
+<div><h2>FusionHub</h2><p class="muted">Free internet, security and developer tools. No account needed.</p></div>
+<div><h2>Tools</h2><ul><li><a href="../Tool.html#network">IP &amp; Network</a></li><li><a href="../Tool.html#security">Cybersecurity</a></li><li><a href="../Tool.html#dev">Developer</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="../about.html">About</a></li><li><a href="../contact.html">Contact</a></li><li><a href="https://sites.google.com/view/fusionhubtool/home" rel="noopener">Blog</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="../Privacy.html">Privacy Policy</a></li><li><a href="../terms.html">Terms</a></li><li><button type="button" class="btn btn--ghost btn--sm" data-consent-open hidden>Analytics choice</button></li></ul></div>
+<div><h2>Follow</h2><ul><li><a href="https://github.com/fusionhubtool" rel="noopener">GitHub</a></li><li><a href="https://x.com/fusionhub_ind" rel="noopener">X (Twitter)</a></li><li><a href="https://instagram.com/fusionhubtools" rel="noopener">Instagram</a></li></ul></div>
+</div>
+<p class="footer-bottom">© Atheros Intelligence Ltd. 2026. All rights reserved.</p>
+</div></footer>
 </body>
 </html>
