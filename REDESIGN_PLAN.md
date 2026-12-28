@@ -30,3 +30,9 @@ Breadcrumb → title and summary → "what gets sent where" note → input and a
 
 ## Removed items
 See `LIMITATIONS.md` for everything removed and why.
+
+## Revision 2.1 (owner feedback)
+- About and Contact are in the header; Privacy and Terms are in the mobile menu.
+- Newsletter: small non-blocking pop-up after the analytics choice, plus a band above the footer.
+- AI Assistant button in the header opens a side panel backed by our own Worker (this replaces the earlier "chat loads on Contact only" decision; Botsonic is shutting down).
+- Tool cards show an example of what each tool works with. Each category has its own colour and layout; All tools has filtering.

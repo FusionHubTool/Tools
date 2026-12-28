@@ -91,6 +91,42 @@
   } else if (opener) { opener.hidden = true; }
   if ($('#hero-search')) wireSearch($('#hero-search'), $('#hero-results'), $('#hero-status'), false);
 
+  window.FH.wireSearch = wireSearch;
+
+  // Newsletter pop-up: small, non-blocking, and not repeated once answered.
+  var newsTimer;
+  function newsAllowed() {
+    var v = store.get('fh-news');
+    return cfg.newsletterUrl && !document.body.hasAttribute('data-no-popup') &&
+      v !== 'subscribed' && !(v && Date.now() - Number(v) < 30 * 864e5);
+  }
+  function scheduleNews() {
+    if (!newsAllowed()) return;
+    clearTimeout(newsTimer);
+    newsTimer = setTimeout(showNews, document.body.dataset.tool ? 20000 : 4000);
+  }
+  function showNews() {
+    if (!newsAllowed() || $('.news-pop')) return;
+    if ($('dialog[open]') || $('.consent') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+      newsTimer = setTimeout(showNews, 5000);
+      return;
+    }
+    var box = el('aside', { class: 'panel news-pop', role: 'dialog', 'aria-labelledby': 'news-h' });
+    var close = function (value) { store.set('fh-news', value); box.remove(); document.removeEventListener('keydown', esc); };
+    var esc = function (e) { if (e.key === 'Escape') close(String(Date.now())); };
+    var yes = el('a', { class: 'btn btn--sm', href: cfg.newsletterUrl, target: '_blank', rel: 'noopener', text: 'Subscribe' });
+    var no = el('button', { type: 'button', class: 'btn btn--sm btn--ghost', text: 'No thanks' });
+    yes.addEventListener('click', function () { close('subscribed'); });
+    no.addEventListener('click', function () { close(String(Date.now())); });
+    box.append(el('h2', { id: 'news-h', text: 'Get the FusionHub newsletter?' }),
+      el('p', { text: 'Subscribe opens the signup form in a new tab.' }), el('div', { class: 'btn-row' }, [yes, no]));
+    document.body.append(box);
+    document.addEventListener('keydown', esc);
+  }
+  document.querySelectorAll('[data-subscribe]').forEach(function (a) {
+    a.addEventListener('click', function () { store.set('fh-news', 'subscribed'); var p = $('.news-pop'); if (p) p.remove(); });
+  });
+
   // Analytics, only with consent
   function loadAnalytics() {
     window.dataLayer = window.dataLayer || [];
@@ -107,6 +143,7 @@
       var was = store.get('fh-consent');
       store.set('fh-consent', v);
       box.remove();
+      scheduleNews();
       if (v === 'yes' && was !== 'yes') loadAnalytics();
       if (v === 'no' && was === 'yes') location.reload();
     };
@@ -124,16 +161,5 @@
     if (again) { again.hidden = false; again.addEventListener('click', askConsent); }
   }
 
-  // Chat, only on request
-  var chat = $('[data-chat]');
-  if (chat && cfg.botsonicToken) chat.addEventListener('click', function () {
-    chat.disabled = true;
-    window.botsonic_widget = 'Botsonic';
-    window.Botsonic = window.Botsonic || function () { (window.Botsonic.q = window.Botsonic.q || []).push(arguments); };
-    var s = el('script', { src: 'https://widget.writesonic.com/CDN/botsonic.min.js', async: '' });
-    s.onload = function () { $('#chat-status').textContent = 'Chat loaded. Look for the chat button at the corner of the screen.'; };
-    s.onerror = function () { chat.disabled = false; $('#chat-status').textContent = 'The chat service could not be loaded.'; s.remove(); };
-    document.head.append(s);
-    window.Botsonic('init', { serviceBaseUrl: 'https://api.botsonic.ai', token: cfg.botsonicToken });
-  });
+  if (!$('.consent')) scheduleNews();
 })();

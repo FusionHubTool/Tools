@@ -15,6 +15,7 @@
   --r-sm:8px; --r-md:12px; --r-lg:18px;
   --shadow-sm:0 1px 2px rgb(0 0 0/.25); --shadow-md:0 10px 30px rgb(0 0 0/.3);
   --width:1120px;
+  --c-network:#22d3ee; --c-security:#b49bff; --c-dev:#f7b955;
 }
 :root[data-theme="light"]{
   color-scheme:light;
@@ -23,6 +24,7 @@
   --text:#121a2b; --muted:#54607a;
   --primary:#3f52d9; --primary-hover:#3344bd; --link:#3344bd;
   --accent:#0e7490; --violet:#6d28d9;
+  --c-network:#0b647e; --c-security:#6d28d9; --c-dev:#8f4b06;
   --success:#136f36; --warning:#92400e; --error:#b91c1c;
   --shadow-sm:0 1px 2px rgb(18 26 43/.06); --shadow-md:0 10px 30px rgb(18 26 43/.12);
 }

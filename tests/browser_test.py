@@ -38,7 +38,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=shutil.which("google-chrome"), args=["--no-sandbox"])
     def new(width, theme="dark"):
         ctx = browser.new_context(viewport={"width": width, "height": 800}, color_scheme=theme)
-        ctx.add_init_script("try{localStorage.getItem('fh-consent')||localStorage.setItem('fh-consent','no')}catch(e){}")
+        ctx.add_init_script("try{localStorage.getItem('fh-consent')||localStorage.setItem('fh-consent','no');localStorage.setItem('fh-news','subscribed')}catch(e){}")
         ctx.route("**/*", mock)
         page = ctx.new_page()
         errors = []
@@ -48,7 +48,7 @@ with sync_playwright() as p:
 
     # Every page at three widths in both themes
     links = set()
-    for width in (320, 768, 1440):
+    for width in (320, 768, 1100, 1440):
         for theme in ("dark", "light"):
             ctx, page, errors = new(width, theme)
             for path in PAGES:
@@ -116,6 +116,46 @@ with sync_playwright() as p:
     if SHOTS:
         page.screenshot(path=str(SHOTS / "home-mobile.png"))
     ctx.close()
+
+    # All tools filtering
+    ctx, page, errors = new(1280); page.goto(BASE + "Tool.html")
+    visible = lambda: page.locator(".tool-card:visible").count()
+    check(visible() == 14, "14 cards"); page.click("[data-filter=security]"); check(visible() == 3, "category filter")
+    page.click("[data-filter=all]"); page.fill("#filter", "token"); check(visible() >= 1 and visible() < 14, "text filter")
+    page.fill("#filter", "zzzz"); check("No tool" in page.inner_text("#filter-status"), "empty filter")
+    page.click(".nav__links a[href$='#dev']"); page.wait_for_timeout(300); check(visible() == 14, "nav link resets filter")
+    # Header links and assistant, not yet switched on
+    for name in ("about.html", "contact.html"):
+        check(page.is_visible(f".nav__links a[href$='{name}']"), "header link " + name)
+    page.click(".btn--ai"); check(page.is_visible("#assistant-off") and not page.is_visible("#assistant-on"), "assistant off state")
+    page.fill("#assistant-search", "jwt"); check(page.locator("#assistant-search-results a").count() == 1, "assistant tool search")
+    check(not errors, f"catalog errors {errors}"); ctx.close()
+
+    # Assistant switched on (endpoint mocked); reply must render as text
+    ctx, page, errors = new(360)
+    ctx.route("**/js/config.js", lambda r: r.fulfill(content_type="text/javascript", body="window.FH_CONFIG={assistantApi:'https://api.test/assistant'}"))
+    replies = [(200, {"reply": "<img src=x onerror=window.pwned=1> hello"}), (429, {"error": "Too many requests. Wait a minute."})]
+    def answer(r):
+        status, body = replies.pop(0)
+        r.fulfill(status=status, content_type="application/json", headers={"access-control-allow-origin": "*", "access-control-allow-headers": "content-type"}, body=json.dumps(body))
+    ctx.route("https://api.test/**", answer)
+    page.goto(BASE); page.click(".btn--ai"); page.fill("#chat-input", "hi"); page.press("#chat-input", "Enter")
+    page.wait_for_selector("text=hello"); check(not page.evaluate("window.pwned"), "assistant injection")
+    page.fill("#chat-input", "again"); page.press("#chat-input", "Enter"); page.wait_for_selector("text=Too many requests"); check(page.input_value("#chat-input") == "again", "keeps unsent text")
+    if SHOTS: page.screenshot(path=str(SHOTS / "assistant-mobile.png"))
+    ctx.close()
+
+    # Newsletter pop-up: waits for the consent answer, then remembers "No thanks"
+    ctx = browser.new_context(viewport={"width": 390, "height": 800}); ctx.route("**/*", mock); page = ctx.new_page(); page.goto(BASE)
+    page.wait_for_timeout(5000); check(page.locator(".news-pop").count() == 0, "popup waits for consent")
+    page.get_by_role("button", name="Decline").click(); page.wait_for_selector(".news-pop", timeout=8000)
+    if SHOTS: page.screenshot(path=str(SHOTS / "popup-mobile.png"))
+    page.get_by_role("button", name="No thanks").click(); page.reload(); page.wait_for_timeout(5500); check(page.locator(".news-pop").count() == 0, "popup stays dismissed")
+    ctx.close()
+
+    if SHOTS:
+        for theme, width, name in (("dark", 1280, "tools-dark"), ("light", 1280, "tools-light"), ("dark", 390, "tools-mobile")):
+            ctx, page, _ = new(width, theme); page.goto(BASE + "Tool.html"); page.screenshot(path=str(SHOTS / f"{name}.png"), full_page=True); ctx.close()
 
     # Consent: no analytics request before the visitor allows it
     ctx = browser.new_context(); seen = []

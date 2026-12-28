@@ -26,15 +26,18 @@
 <script src="js/config.js" defer></script>
 <script src="js/tools-index.js" defer></script>
 <script src="js/app.js" defer></script>
+<script src="js/assistant.js" defer></script>
 <script src="js/lib.js" defer></script>
 </head>
-<body>
+<body data-no-popup>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><nav class="container nav" aria-label="Main">
 <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 8v8M8 10v4M16 10v4"/></svg><span>FusionHub</span></a>
 <div class="nav__menu" id="menu"><ul class="nav__links">
-<li><a href="index.html">Home</a></li><li><a href="Tool.html#network">IP &amp; Network</a></li><li><a href="Tool.html#security">Cybersecurity</a></li><li><a href="Tool.html#dev">Developer Tools</a></li>
+<li><a href="index.html">Home</a></li><li><a href="Tool.html#network">IP &amp; Network</a></li><li><a href="Tool.html#security">Cybersecurity</a></li><li><a href="Tool.html#dev">Developer</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="contact.html">Contact</a></li>
+<li class="nav__extra"><a href="Privacy.html">Privacy Policy</a></li><li class="nav__extra"><a href="terms.html">Terms</a></li>
 </ul></div>
+<button type="button" class="btn btn--ai" data-assistant-open aria-haspopup="dialog" aria-label="AI Assistant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5.500L19.500 10.500 14 12.500 12 18l-2-5.500-5.500-2L10 8.500z"/><path d="M19 16v5M16.500 18.500h5"/></svg><span>AI Assistant</span></button>
 <button type="button" class="btn btn--ghost btn--icon" data-search-open aria-label="Search tools"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
 <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Switch theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></button>
 <button type="button" class="btn btn--ghost btn--icon menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -43,6 +46,16 @@
 <label for="dialog-search">Search tools</label><input class="input" id="dialog-search" type="search" autocomplete="off">
 <p class="hint" id="dialog-status" role="status"></p><ul class="search-results" id="dialog-results"></ul>
 <button type="button" class="btn btn--ghost btn--sm" data-search-close>Close</button></dialog>
+<dialog id="assistant" class="drawer" aria-labelledby="assistant-h">
+<div class="drawer__head"><h2 id="assistant-h">AI Assistant</h2><button type="button" class="btn btn--ghost btn--sm" data-assistant-close>Close</button></div>
+<div id="assistant-off" hidden><p>The AI assistant isn’t switched on yet. You can still find the right tool here.</p>
+<label for="assistant-search">What do you need to do?</label><input class="input" id="assistant-search" type="search" autocomplete="off" placeholder="Try “IP” or “token”">
+<p class="hint" id="assistant-search-status" role="status"></p><ul class="search-results" id="assistant-search-results" hidden></ul>
+<p><a href="contact.html">Contact us</a></p></div>
+<div id="assistant-on" hidden><p class="hint">AI answers can be wrong. Messages are sent to FusionHub’s assistant service on Cloudflare. Don’t paste passwords, tokens or private data.</p>
+<div class="chat-log" id="chat-log" role="log" aria-live="polite" tabindex="0"></div>
+<form id="chat-form"><label class="sr-only" for="chat-input">Your question</label><textarea class="input" id="chat-input" rows="2" maxlength="1000" placeholder="Ask about a tool, IP addresses or web security"></textarea>
+<button class="btn" type="submit">Send</button></form></div></dialog>
 <main id="main">
 <div class="container page page--narrow"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">About FusionHub</li></ol></nav><h1>About FusionHub</h1><div class="prose"><p>FusionHub is a free collection of internet tools in three groups: IP and network, cybersecurity and developer utilities.</p>
 <h2>How the tools work</h2><p>Developer tools run in your browser. Network tools need outside services, and each tool page names the service before or as you use it.</p>
@@ -50,6 +63,8 @@
 <h2>Feedback</h2><p><a href="contact.html">Contact us</a> with problems or suggestions.</p></div></div>
 </main>
 <footer class="site-footer"><div class="container">
+<div class="news-band"><div><h2>Get the FusionHub newsletter</h2><p class="muted">The signup form opens in a new tab.</p></div>
+<a class="btn" href="https://forms.visme.co/formsPlayer/n08wgnj4-subscribe-form" target="_blank" rel="noopener" data-subscribe>Subscribe</a></div>
 <div class="footer-grid">
 <div><h2>FusionHub</h2><p class="muted">Free internet, security and developer tools. No account needed.</p></div>
 <div><h2>Tools</h2><ul><li><a href="Tool.html#network">IP &amp; Network</a></li><li><a href="Tool.html#security">Cybersecurity</a></li><li><a href="Tool.html#dev">Developer</a></li></ul></div>

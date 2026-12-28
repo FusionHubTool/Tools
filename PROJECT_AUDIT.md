@@ -35,7 +35,7 @@ There is **no** search, theme switch, or developer tool. `IPlo.html` links to a 
 | ipleak.net/json | Safety check | Code expects `isLeaking`/`ip_leak` fields; not confirmed to exist |
 | stun.l.google.com | WebRTC | Contacted on page load without notice |
 | Google Analytics `G-78MDV74DXC` | Analytics | Loaded without consent |
-| Botsonic (Writesonic) | Chat widget | Token is in the page source. Widget tokens are usually public; confirm in the dashboard |
+| Botsonic (Writesonic) | Chat widget | Service is shutting down (checked 28 Dec 2026; a dashboard notice quoted by a competitor gives 31 Dec). Removed in 2.0 |
 | Visme | Newsletter | Full-page embed |
 | Google Forms | Feedback | iframe |
 | Budibase | `data/signup.html` | |

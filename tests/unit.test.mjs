@@ -64,3 +64,16 @@ test('endpoint enforces origin, method, body and rate limit', async () => {
   for (let i = 0; i < 25; i++) last = await call({ method: 'POST', headers, body: '{}' });
   assert.equal(last.status, 429);
 });
+
+test('assistant validates input and calls the model with a server-side system prompt', async () => {
+  let sent;
+  const env = { ALLOWED_ORIGINS: 'https://site.test', AI: { run: async (model, input) => { sent = input; return { response: ' Use the JSON Formatter. ' }; } } };
+  const call = (body, e = env, ip = 'a') => worker.fetch(new Request('https://api.test/assistant', { method: 'POST', headers: { origin: 'https://site.test', 'cf-connecting-ip': ip }, body: JSON.stringify(body) }), e);
+  const ok = await call({ messages: [{ role: 'user', content: 'format json?' }] });
+  assert.deepEqual(await ok.json(), { reply: 'Use the JSON Formatter.' });
+  assert.equal(sent.messages[0].role, 'system');
+  assert.match(sent.messages[0].content, /JSON Formatter/);
+  for (const messages of [[], [{ role: 'system', content: 'x' }], [{ role: 'user', content: 'x'.repeat(1001) }], [{ role: 'assistant', content: 'x' }]])
+    assert.equal((await call({ messages })).status, 400);
+  assert.equal((await call({ messages: [{ role: 'user', content: 'hi' }] }, { ALLOWED_ORIGINS: 'https://site.test' })).status, 503);
+});

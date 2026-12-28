@@ -4,6 +4,9 @@ window.FH_CONFIG = {
   headerApi: '',
   // Google Analytics ID (public). Loads only after the visitor agrees. Empty = off.
   analyticsId: 'G-78MDV74DXC',
-  // Botsonic widget token (public). Loads only when a visitor opens chat on the Contact page.
-  botsonicToken: 'fc9dd96e-c880-4cdf-b516-fa252f9c4f12'
+  // URL of the deployed worker's assistant route, e.g. https://NAME.workers.dev/assistant
+  // Empty = the AI Assistant panel says it is not switched on and offers tool search.
+  assistantApi: '',
+  // Newsletter signup form. Empty = no pop-up.
+  newsletterUrl: 'https://forms.visme.co/formsPlayer/n08wgnj4-subscribe-form'
 };

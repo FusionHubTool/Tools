@@ -4,3 +4,7 @@ compatibility_date = "2026-01-01"
 
 [vars]
 ALLOWED_ORIGINS = "https://fusionhubtool.github.io"
+
+# Workers AI, used by the assistant
+[ai]
+binding = "AI"

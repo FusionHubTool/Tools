@@ -10,6 +10,11 @@ Environment: local HTTP server, headless Chrome. **All third-party services were
 - Search, `/` shortcut, theme persistence, mobile menu and Escape.
 - No third-party request on the homepage before analytics consent.
 
+## Added in version 2.1
+- Unit test for the assistant route (input validation, server-side instructions, missing configuration); 8 unit tests pass.
+- Browser run repeated with an extra 1100px width: no overflow or console errors.
+- All tools filtering, About and Contact header links, assistant panel switched off and switched on (endpoint mocked, including hostile text and a rate-limit error), newsletter pop-up timing and dismissal.
+
 ## Colour contrast (calculated)
 Body, muted, link and status text meet 4.5:1 on all surfaces in both themes (light-theme green was darkened after measuring 4.44). Input and ghost-button borders meet 3:1.
 
@@ -17,6 +22,7 @@ Body, muted, link and status text meet 4.5:1 on all surfaces in both themes (lig
 The homepage's HTML, CSS and scripts are about 50 KB uncompressed, with no web fonts or images, against roughly 6 MB of images in the old project. No Lighthouse run.
 
 ## Not tested
-- Live responses from ipify, FreeIPAPI, ipwho.is, STUN, Analytics, Botsonic, Visme and Google Forms.
+- Live responses from ipify, FreeIPAPI, ipwho.is, STUN, Analytics, Visme and Google Forms.
+- The real Workers AI model.
 - The Worker on Cloudflare.
 - Firefox, Safari, physical phones, screen readers.
