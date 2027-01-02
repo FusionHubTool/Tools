@@ -3,7 +3,7 @@ main = "worker.js"
 compatibility_date = "2026-01-01"
 
 [vars]
-ALLOWED_ORIGINS = "https://fusionhubtool.github.io"
+ALLOWED_ORIGINS = "https://fusionhubtool.github.io,https://fusionhub.free.nf,https://fusionhub.22web.org'
 
 # Workers AI, used by the assistant
 [ai]
