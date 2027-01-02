@@ -102,7 +102,7 @@ async function assistant(messages, env) {
 
 export default {
   async fetch(request, env = {}) {
-    const allowed = (env.ALLOWED_ORIGINS || 'https://fusionhubtool.github.io,https://fusionhub.free.nf,https://fusionhub.22web.org').split(',').map((s) => s.trim());
+    const allowed = (env.ALLOWED_ORIGINS || 'https://fusionhubtool.github.io/,https://fusionhub.free.nf/,https://fusionhub.22web.org/').split(',').map((s) => s.trim());
     const origin = request.headers.get('origin') || '';
     const headers = { 'content-type': 'application/json', 'cache-control': 'no-store', vary: 'Origin' };
     const reply = (status, body) => new Response(body === null ? null : JSON.stringify(body), { status, headers });
